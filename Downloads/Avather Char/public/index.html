@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Main Character Energy Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .challenge-info {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-upload {
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .file-upload-label:hover {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: #764ba2;
+        }
+
+        .file-upload-label.active {
+            background: rgba(102, 126, 234, 0.15);
+            border-color: #764ba2;
+        }
+
+        .file-upload-text {
+            text-align: center;
+        }
+
+        .file-upload-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .file-name {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            color: #2e7d32;
+            display: none;
+        }
+
+        .preview-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .preview-container img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-generate-image {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-generate-image:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-generate-image:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .generate-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .api-key-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-family: monospace;
+            transition: border-color 0.3s;
+        }
+
+        .api-key-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .generated-image-preview {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .generated-image-preview img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .generating-spinner {
+            border: 3px solid #f0f0f0;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-left {
+            grid-column: 1;
+        }
+
+        .form-right {
+            grid-column: 2;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-gallery {
+            background: #f0f0f0;
+            color: #333;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .btn-gallery:hover {
+            background: #e0e0e0;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f0f0f0;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .message {
+            display: none;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+            display: block;
+        }
+
+        .message.error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #f44336;
+            display: block;
+        }
+
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .gallery-modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gallery-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .persona-card {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .persona-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .persona-description {
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .persona-prompt {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .persona-avatar {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .form-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .form-right {
+                grid-column: 1;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn-submit,
+            .btn-gallery {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ NEXUS - Main Character Energy</h1>
+            <p class="subtitle">JPMorganChase We Stand Proud Student Insights Program</p>
+            <div class="challenge-info">
+                <strong>Challenge:</strong> Create your boldest AI persona, generate an avatar, and share your creative vision with us!
+            </div>
+        </div>
+
+        <div id="successMessage" class="message success"></div>
+        <div id="errorMessage" class="message error"></div>
+
+        <form id="personaForm">
+            <div class="form-layout">
+                <div class="form-left">
+                    <div class="form-group">
+                        <label for="personaName">Persona Name *</label>
+                        <input type="text" id="personaName" name="name" placeholder="e.g., NEXUS" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description (1-2 lines) *</label>
+                        <textarea id="description" name="description" placeholder="The boldest version of yourself..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prompt">AI Generation Prompt *</label>
+                        <textarea id="prompt" name="prompt" placeholder="Describe how you created your avatar..." required></textarea>
+                    </div>
+
+                    <div class="generate-options">
+                        <button type="button" class="btn-generate-image" id="generateBtn" onclick="generateImage()">✨ Generate Image</button>
+                    </div>
+                </div>
+
+                <div class="form-right">
+                    <div class="form-group">
+                        <label>AI Avatar Image (Optional)</label>
+                        <div class="file-upload">
+                            <input type="file" id="avatarFile" name="avatar" accept="image/*">
+                            <label for="avatarFile" class="file-upload-label" id="fileLabel">
+                                <div class="file-upload-text">
+                                    <div class="file-upload-icon">🎨</div>
+                                    <div>Click to upload or drag & drop</div>
+                                    <small>PNG, JPG, GIF (Max 50MB)</small>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="file-name" id="fileName"></div>
+                        <div class="preview-container" id="previewContainer"></div>
+                        <div class="generated-image-preview" id="generatedImagePreview"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Submitting your persona...</p>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn-submit" id="submitBtn">Submit Persona</button>
+                <button type="button" class="btn-gallery" onclick="showGallery()">📸 View Submissions</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="galleryModal" class="gallery-modal">
+        <div class="gallery-content">
+            <span class="close-btn" onclick="closeGallery()">&times;</span>
+            <h2>Submitted Personas</h2>
+            <div id="galleryList"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('personaForm');
+        const fileInput = document.getElementById('avatarFile');
+        const fileLabel = document.getElementById('fileLabel');
+        const fileName = document.getElementById('fileName');
+        const previewContainer = document.getElementById('previewContainer');
+        const loading = document.getElementById('loading');
+        const successMsg = document.getElementById('successMessage');
+        const errorMsg = document.getElementById('errorMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const generateBtn = document.getElementById('generateBtn');
+        const generatedImagePreview = document.getElementById('generatedImagePreview');
+        
+        let generatedImageBlob = null;
+        let uploadedImageFile = null;
+
+        // File upload handling
+        fileInput.addEventListener('change', handleFileSelect);
+        fileLabel.addEventListener('dragover', handleDragOver);
+        fileLabel.addEventListener('dragleave', handleDragLeave);
+        fileLabel.addEventListener('drop', handleDrop);
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            fileLabel.classList.add('active');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            fileLabel.classList.remove('active');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            fileLabel.classList.remove('active');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                handleFileSelect();
+            }
+        }
+
+        function handleFileSelect() {
+            const file = fileInput.files[0];
+            if (file) {
+                uploadedImageFile = file;
+                generatedImageBlob = null;
+                fileName.textContent = '✅ ' + file.name;
+                fileName.style.display = 'block';
+                generatedImagePreview.innerHTML = '';
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewContainer.innerHTML = `<img src="${e.target.result}" alt="Avatar Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function generateImage() {
+            const description = document.getElementById('description').value.trim();
+            const prompt = document.getElementById('prompt').value.trim();
+
+            if (!description || !prompt) {
+                showError('❌ Please fill in Description and AI Generation Prompt first');
+                return;
+            }
+
+            generateBtn.disabled = true;
+            generatedImagePreview.innerHTML = '<div class="generating-spinner"></div><p style="font-size: 0.9em; color: #666;">Generating image...</p>';
+
+            try {
+                const combinedPrompt = `${description}. ${prompt}`;
+                
+                const response = await fetch('/api/generate-image', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: combinedPrompt }),
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || `API Error: ${response.status}`);
+                }
+
+                const responseBlob = await response.blob();
+                // Create blob with correct MIME type for SVG
+                generatedImageBlob = new Blob([responseBlob], { type: 'image/svg+xml' });
+                uploadedImageFile = null;
+                
+                const url = URL.createObjectURL(responseBlob);
+                fileName.style.display = 'none';
+                previewContainer.innerHTML = '';
+                generatedImagePreview.innerHTML = `<img src="${url}" alt="Generated Avatar">`;
+                
+                showSuccess('✅ Image generated successfully!');
+            } catch (error) {
+                showError('❌ Generation failed: ' + error.message);
+                generatedImagePreview.innerHTML = '';
+            } finally {
+                generateBtn.disabled = false;
+            }
+        }
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const avatarFile = uploadedImageFile || generatedImageBlob;
+            
+            if (!avatarFile) {
+                showError('❌ Please upload an image or generate one');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('name', document.getElementById('personaName').value);
+            formData.append('description', document.getElementById('description').value);
+            formData.append('prompt', document.getElementById('prompt').value);
+
+            if (uploadedImageFile) {
+                formData.append('avatar', uploadedImageFile);
+            } else if (generatedImageBlob) {
+                formData.append('avatar', generatedImageBlob, 'generated-avatar.svg');
+            }
+
+            loading.classList.add('show');
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/personas/submit', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showSuccess('🎉 ' + data.message);
+                    form.reset();
+                    fileName.style.display = 'none';
+                    previewContainer.innerHTML = '';
+                    generatedImagePreview.innerHTML = '';
+                    uploadedImageFile = null;
+                    generatedImageBlob = null;
+                    
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                } else {
+                    showError('❌ ' + data.message);
+                }
+            } catch (error) {
+                showError('❌ Error: ' + error.message);
+            } finally {
+                loading.classList.remove('show');
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showSuccess(message) {
+            successMsg.textContent = message;
+            successMsg.classList.add('success');
+            errorMsg.classList.remove('error');
+        }
+
+        function showError(message) {
+            errorMsg.textContent = message;
+            errorMsg.classList.add('error');
+            successMsg.classList.remove('success');
+        }
+
+        async function showGallery() {
+            const modal = document.getElementById('galleryModal');
+            const galleryList = document.getElementById('galleryList');
+            
+            try {
+                const response = await fetch('/api/personas');
+                const data = await response.json();
+
+                if (data.success) {
+                    if (data.personas.length === 0) {
+                        galleryList.innerHTML = '<p>No submissions yet. Be the first!</p>';
+                    } else {
+                        galleryList.innerHTML = data.personas.map(persona => `
+                            <div class="persona-card">
+                                <div class="persona-name">${persona.name}</div>
+                                <div class="persona-description">"${persona.description}"</div>
+                                <div class="persona-prompt"><strong>Prompt:</strong> ${persona.prompt}</div>
+                                <img src="${persona.avatar}" alt="${persona.name}" class="persona-avatar">
+                                <small style="color: #999;">Submitted: ${new Date(persona.createdAt).toLocaleDateString()}</small>
+                            </div>
+                        `).join('');
+                    }
+                }
+                
+                modal.classList.add('show');
+            } catch (error) {
+                showError('Error loading gallery: ' + error.message);
+            }
+        }
+
+        function closeGallery() {
+            document.getElementById('galleryModal').classList.remove('show');
+        }
+
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('galleryModal');
+            if (e.target === modal) {
+                closeGallery();
+            }
+        });
+    </script>
+</body>
+</html>
