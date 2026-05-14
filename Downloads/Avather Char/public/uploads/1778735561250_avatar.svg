@@ -1,0 +1,66 @@
+<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:hsl(205, 85%, 55%);stop-opacity:1"/>
+                    <stop offset="50%" style="stop-color:hsl(325, 75%, 65%);stop-opacity:0.9"/>
+                    <stop offset="100%" style="stop-color:hsl(85, 75%, 65%);stop-opacity:0.8"/>
+                </linearGradient>
+                <radialGradient id="radialGrad1" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:hsl(25, 95%, 65%);stop-opacity:0.8"/>
+                    <stop offset="100%" style="stop-color:hsl(325, 75%, 65%);stop-opacity:0.2"/>
+                </radialGradient>
+                <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="3" dy="6" stdDeviation="4" flood-opacity="0.3"/>
+                </filter>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+                <style>
+                    @keyframes float {
+                        0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+                        50% { transform: translateY(-10px) rotateZ(2deg); }
+                    }
+                    @keyframes glow-pulse {
+                        0%, 100% { opacity: 0.5; }
+                        50% { opacity: 1; }
+                    }
+                    .float-shape { animation: float 3s ease-in-out infinite; }
+                    .glow-pulse { animation: glow-pulse 2s ease-in-out infinite; }
+                </style>
+            </defs>
+            <!-- Background with gradient -->
+            <rect width="512" height="512" fill="url(#grad1)"/>
+            
+            <!-- 3D Depth Layer -->
+            <ellipse cx="256" cy="480" rx="120" ry="30" fill="hsl(85, 75%, 65%)" opacity="0.15"/>
+            
+            <!-- Main Shapes with animations -->
+            <g class="float-shape">
+                
+                <g filter="url(#shadow)">
+                    <circle cx="256" cy="220" r="100" fill="hsl(85, 75%, 65%)" opacity="0.9"/>
+                    <circle cx="256" cy="220" r="100" fill="url(#radialGrad1)" opacity="0.6"/>
+                    <circle cx="220" cy="190" r="40" fill="hsl(25, 95%, 65%)" opacity="0.4" filter="url(#glow)"/>
+                </g>
+                <circle cx="180" cy="280" r="75" fill="hsl(325, 75%, 65%)" opacity="0.7" filter="url(#glow)"/>
+                <ellipse cx="320" cy="300" rx="65" ry="45" fill="hsl(85, 75%, 65%)" opacity="0.6" filter="url(#glow)"/>
+                <circle cx="256" cy="400" r="35" fill="hsl(25, 95%, 65%)" opacity="0.5"/>
+            
+            </g>
+            
+            <!-- Animated light rays -->
+            <g opacity="0.3" class="glow-pulse" filter="url(#glow)">
+                <path d="M 200 100 Q 230 200 200 300" stroke="hsl(25, 95%, 65%)" stroke-width="3" fill="none"/>
+                <path d="M 256 80 L 256 200" stroke="hsl(25, 95%, 65%)" stroke-width="3" fill="none"/>
+                <path d="M 312 100 Q 286 200 312 300" stroke="hsl(25, 95%, 65%)" stroke-width="3" fill="none"/>
+            </g>
+            
+            <!-- Accent particles -->
+            <circle cx="165" cy="195" r="4" fill="hsl(25, 95%, 65%)" opacity="0.6" class="glow-pulse" filter="url(#glow)"/>
+            <circle cx="415" cy="235" r="3" fill="hsl(25, 95%, 65%)" opacity="0.5" class="glow-pulse" filter="url(#glow)"/>
+            <circle cx="301" cy="455" r="5" fill="hsl(25, 95%, 65%)" opacity="0.7" class="glow-pulse" filter="url(#glow)"/>
+        </svg>

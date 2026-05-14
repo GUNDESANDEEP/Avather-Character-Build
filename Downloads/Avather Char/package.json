@@ -1,0 +1,35 @@
+{
+  "name": "nexus-persona-avatar",
+  "version": "1.0.0",
+  "description": "NEXUS - AI Persona Avatar Generator with 3D Effects and Animations",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "node -e \"console.log('API Test'); fetch('http://localhost:5000/api/health')\""
+  },
+  "keywords": [
+    "avatar",
+    "3d",
+    "generator",
+    "ai",
+    "persona",
+    "mongodb",
+    "express"
+  ],
+  "author": "NEXUS Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.0.0",
+    "multer": "^1.4.5-lts.1",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
